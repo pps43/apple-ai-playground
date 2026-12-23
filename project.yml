@@ -1,0 +1,56 @@
+# Multiplatform XcodeGen spec for iOS, watchOS, and macOS.
+# Regenerate the Xcode project after changing targets or source folders:
+#   xcodegen generate
+
+name: ApplePlayground
+options:
+  bundleIdPrefix: com.example.playground
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+    macOS: "15.0"
+settings:
+  SWIFT_VERSION: "6.0"
+
+packages:
+  AppCore:
+    path: .
+
+targets:
+  ApplePlayground-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/iOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.playground.ios
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_CFBundleDisplayName: ApplePlayground
+
+  ApplePlayground-watchOS:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Apps/watchOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.playground.watchkitapp
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_WKApplication: YES
+      INFOPLIST_KEY_CFBundleDisplayName: ApplePlayground
+
+  ApplePlayground-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: Apps/macOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.playground.macos
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_CFBundleDisplayName: ApplePlayground

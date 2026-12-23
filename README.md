@@ -7,7 +7,8 @@ It bundles:
 - **MCP server configurations** for Xcode's official `xcrun mcpbridge`, `MobileBuildMCP`, and `Sosumi` (`docs/mcps.md`, `.mcp.json`, `.vscode/mcp.json`)
 - **Curated AI coding agent skills** (`docs/skills.md`, `.github/skills/`, `scripts/install-skills.sh`)
 - **Local Xcode resource export scripts** so you can use Xcode's bundled skills and `AdditionalDocumentation` without committing copyrighted files (`scripts/export-xcode-resources.sh`, `docs/local-xcode-resources.md`)
-- **A cross-platform Swift 6 starter package (`AppCore`)** with Swift Testing unit tests and an **XcodeGen** multiplatform template (`templates/project.yml`)
+- **A cross-platform Swift 6 starter package (`AppCore`)** with Swift Testing unit tests
+- **Runnable SwiftUI Hello World app shells** for **iOS, watchOS, and macOS** (`project.yml`, `Apps/iOS/`, `Apps/watchOS/`, `Apps/macOS/`)
 
 ## Quick Start
 
@@ -18,7 +19,10 @@ It bundles:
 # 2. (Optional) Export Xcode's built-in skills and link local AdditionalDocumentation into .local/
 ./scripts/export-xcode-resources.sh
 
-# 3. (Optional) Print or run curated skill installs via `npx skills`
+# 3. (Optional) Generate the multiplatform Xcode project (requires XcodeGen)
+xcodegen generate && open ApplePlayground.xcodeproj
+
+# 4. (Optional) Print or run curated skill installs via `npx skills`
 ./scripts/install-skills.sh --dry-run
 ```
 
