@@ -1,43 +1,43 @@
-# Cross-Platform Apple Architecture (iOS, watchOS, macOS)
+# Apple 跨平台架构指南（iOS、watchOS、macOS）
 
-This playground uses a **shared-core Swift Package + thin platform app shells** pattern. It keeps business logic fast to test with `swift test` (no simulator boot required) and easy for AI coding agents to reason about.
+本仓库采用 **共享核心 Swift Package + 轻量平台应用外壳** 模式。这样可以让业务逻辑无需启动模拟器即可通过 `swift test` 快速验证，也更便于 AI 编程智能体理解和维护。
 
-## Recommended Layering
+## 推荐分层
 
 ```text
 Shared Swift Package (AppCore)
-├── Models/          # Sendable value types, SwiftData schemas (when added)
-├── State/           # @Observable feature models (@MainActor where UI-facing)
-├── Services/        # Protocols + implementations (Networking, Persistence, Sync)
-└── Platform/        # Tiny #if os(...) capability helpers
+├── Models/          # Sendable 值类型、SwiftData 模型（按需添加）
+├── State/           # @Observable 特性状态（UI 相关状态标记 @MainActor）
+├── Services/        # 协议与实现（网络、持久化、同步）
+└── Platform/        # 轻量的 #if os(...) 能力适配层
 
-Platform App Targets (generated via XcodeGen from project.yml)
-├── Apps/iOS/        # Tab/NavigationStack UI, Widgets, Live Activities, WatchConnectivity
-├── Apps/watchOS/    # Glanceable Digital Crown UI, Complications, lightweight sync
-└── Apps/macOS/      # NavigationSplitView, MenuBar/Commands, Settings scene, AppKit bridges
+Platform App Targets（通过 XcodeGen 从 project.yml 生成）
+├── Apps/iOS/        # Tab/NavigationStack 界面、小组件、实时活动、WatchConnectivity
+├── Apps/watchOS/    # 适合速览与数码表冠的界面、复杂功能、轻量同步
+└── Apps/macOS/      # NavigationSplitView、菜单栏/Commands、设置场景、AppKit 桥接
 ```
 
-## Project Generation for AI Agents
+## 面向 AI 智能体的工程生成工具
 
-AI agents struggle with hand-editing `.xcodeproj/project.pbxproj`. Use a declarative generator instead:
+AI 智能体不擅长手动编辑 `.xcodeproj/project.pbxproj`，建议使用声明式工程生成工具：
 
-- **[XcodeGen](https://github.com/yonaskolb/XcodeGen)** (9,056 stars): YAML-driven, zero lock-in, fast.
+- **[XcodeGen](https://github.com/yonaskolb/XcodeGen)**（9,056 stars）：YAML 驱动、轻量快速、无强绑定。
   ```bash
   brew install xcodegen
-  xcodegen generate   # reads project.yml
+  xcodegen generate   # 读取 project.yml
   ```
-  A starter multiplatform spec is included at [`templates/project.yml`](../templates/project.yml).
+  [`templates/project.yml`](../templates/project.yml) 提供了多平台起始配置模板。
 
-- **[Tuist](https://github.com/tuist/tuist)** (5,887 stars): Swift-defined manifests, caching, and larger-team workflows.
+- **[Tuist](https://github.com/tuist/tuist)**（5,887 stars）：使用 Swift 定义工程清单，并提供缓存与适合大型团队的工作流。
   ```bash
   mise use tuist@latest
   tuist generate
   ```
 
-## Cross-Platform Guidelines
+## 跨平台开发原则
 
-1. **Share logic, tailor UX.** Reuse `AppCore` models, state, and services across all platforms, but build platform-native navigation and controls per target.
-2. **Isolate watchOS constraints.** Keep watch views minimal, avoid heavy networking on the watch, and sync compact payloads via `WatchConnectivity` or CloudKit.
-3. **Design for strict concurrency from day one.** Enabling Swift 6 language mode early avoids painful refactors later.
-4. **Add persistence cleanly.** When ready, adopt SwiftData with CloudKit-compatible schemas (optional/defaulted properties, no unique constraints) so iOS, watchOS, and macOS sync seamlessly.
-5. **Expose App Intents early.** App Intents power Siri, Shortcuts, Spotlight, widgets, and Apple Intelligence from a single shared definition.
+1. **共享逻辑，定制体验。** 在所有平台复用 `AppCore` 的模型、状态与服务，但为各平台设计符合原生习惯的导航与交互控件。
+2. **隔离 watchOS 限制。** 保持手表视图简洁，避免在手表端执行重型网络请求，通过 `WatchConnectivity` 或 CloudKit 同步精简数据。
+3. **从第一天启用严格并发。** 尽早启用 Swift 6 语言模式，避免后期大规模并发重构。
+4. **规范化接入持久化。** 后续可采用兼容 CloudKit 的 SwiftData Schema（使用可选/带默认值的属性，避免唯一约束），以便在 iOS、watchOS 与 macOS 间无缝同步。
+5. **尽早暴露 App Intents。** 通过一份共享定义即可同时驱动 Siri、快捷指令、Spotlight、小组件与 Apple Intelligence。

@@ -1,22 +1,22 @@
-# Local Xcode 27 AdditionalDocumentation Index
+# 本地 Xcode 27 AdditionalDocumentation 索引
 
-Xcode 27.1 ships official agent-friendly Markdown guides inside the app bundle at:
+Xcode 27.1 在应用包内自带面向智能体的官方 Markdown 指南，路径为：
 
 ```text
 /Applications/Xcode.app/Contents/PlugIns/IDEIntelligenceChat.framework/Versions/A/Resources/AdditionalDocumentation/
 ```
 
-Because those files are copyrighted by Apple, **they are not committed to this repository**. Run:
+由于这些文件受 Apple 版权保护，**不会提交到本仓库中**。请在本地运行：
 
 ```bash
 ./scripts/export-xcode-resources.sh
 ```
 
-This creates two gitignored folders inside `.local/`:
-- `.local/xcode-docs/` — symlink to Xcode's bundled `AdditionalDocumentation/`
-- `.local/xcode-skills/` — exported via `xcrun agent skills export --replace-existing .local/xcode-skills`
+该脚本会在 `.local/` 下创建两个已被 Git 忽略的目录：
+- `.local/xcode-docs/` — 指向 Xcode 内置 `AdditionalDocumentation/` 的软链接
+- `.local/xcode-skills/` — 通过 `xcrun agent skills export --replace-existing .local/xcode-skills` 导出的官方技能
 
-## Guides Found in Xcode 27.1
+## Xcode 27.1 内置指南列表
 
 - `AppIntents-Updates.md`
 - `AppKit-Implementing-Liquid-Glass-Design.md`
