@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "xcode": {
+      "command": "xcrun",
+      "args": ["mcpbridge"]
+    },
+    "MobileBuildMCP": {
+      "command": "npx",
+      "args": ["-y", "mobilebuildmcp@latest", "mcp"]
+    },
+    "sosumi": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://sosumi.ai/mcp"]
+    }
+  }
+}

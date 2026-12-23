@@ -1,0 +1,28 @@
+# macOS / Xcode
+.DS_Store
+*.xcuserstate
+*.xcuserdatad/
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcodeproj/
+*.xcworkspace/
+!*.xcodeproj/project.pbxproj.template
+
+# Local Xcode exported docs & skills (never commit copyrighted Apple bundles)
+.local/
+xcode-skills/
+
+# Secrets & signing
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Node (if used locally for MCP tooling)
+node_modules/

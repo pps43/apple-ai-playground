@@ -1,0 +1,53 @@
+# Starter XcodeGen multiplatform spec for iOS, watchOS, and macOS.
+# Usage:
+#   1. Copy this file to the repository root as `project.yml`.
+#   2. Create thin SwiftUI app shells under Apps/iOS, Apps/watchOS, Apps/macOS.
+#   3. Run `xcodegen generate`.
+
+name: MyAppleApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+    macOS: "15.0"
+settings:
+  SWIFT_VERSION: "6.0"
+
+packages:
+  AppCore:
+    path: .
+
+targets:
+  MyAppleApp-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Apps/iOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.myappleapp.ios
+      GENERATE_INFOPLIST_FILE: YES
+
+  MyAppleApp-watchOS:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Apps/watchOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.myappleapp.watchkitapp
+      GENERATE_INFOPLIST_FILE: YES
+
+  MyAppleApp-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: Apps/macOS
+    dependencies:
+      - package: AppCore
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.myappleapp.macos
+      GENERATE_INFOPLIST_FILE: YES
